@@ -1,0 +1,293 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a523e;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #F8E7C9;
+    min-height: 100vh;
+}
+
+/* Heading */
+h1 {
+    color: #F8E7C9;
+    margin-top: 15px;
+}
+
+/* Game Mode */
+.mode {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.mode button,
+#resetBtn,
+#newGame {
+    padding: 12px 22px;
+    font-size: 1rem;
+    background-color: #F8E7C9;
+    color: #0a523e;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.mode button:hover,
+#resetBtn:hover,
+#newGame:hover {
+    background-color: #e8d3aa;
+    transform: translateY(-3px);
+}
+
+/* Active Game Mode */
+.mode button.active {
+    background-color: #d9bd8c;
+    box-shadow: 0 0 0 3px rgba(248, 231, 201, 0.25);
+}
+
+/* Game Status */
+#gameStatus {
+    font-size: 1.2rem;
+    margin: 15px 0;
+    color: #F8E7C9;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* Scoreboard */
+.scoreBoard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 65px;
+    margin: 20px 0;
+}
+
+.scoreBoard p {
+    font-size: 1rem;
+}
+
+.scoreBoard span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Game Container */
+.CONTAINER {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.game {
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.3vmin;
+}
+
+/* Game Boxes */
+.box {
+    height: 18vmin;
+    width: 18vmin;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.15);
+    font-size: 8vmin;
+    background-color: #F8E7C9;
+    color: black;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Move Animation */
+.box.X,
+.box.O {
+    animation: moveAppear 0.3s ease;
+}
+
+@keyframes moveAppear {
+    from {
+        transform: scale(0.6);
+        opacity: 0.5;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Player Colors */
+.O {
+    color: crimson;
+}
+
+.X {
+    color: blue;
+}
+
+/* Winning Animation */
+.box.winner {
+    background-color: #d9bd8c;
+    animation: winnerGlow 0.8s infinite alternate;
+}
+
+@keyframes winnerGlow {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* Reset Button */
+#resetBtn {
+    margin: 15px;
+}
+
+/* Winner Message */
+.msgBox {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+#msg {
+    color: #F8E7C9;
+    font-size: 7vmin;
+}
+
+.hide {
+    display: none !important;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .game {
+        height: 90vw;
+        width: 90vw;
+    }
+
+    .box {
+        height: 28vw;
+        width: 28vw;
+    }
+
+    .scoreBoard {
+        gap: 35px;
+    }
+
+    .mode {
+        gap: 8px;
+    }
+
+    .mode button {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Overall Page Spacing */
+body {
+    min-height: 100vh;
+    padding: 20px 15px;
+}
+
+/* Game Mode Buttons */
+.mode {
+    margin: 15px auto 30px;
+    gap: 20px;
+}
+
+/* Game Status */
+#gameStatus {
+    margin: 25px 0;
+    min-height: 30px;
+}
+
+/* Scoreboard */
+.scoreBoard {
+    margin: 25px auto 35px;
+    gap: 80px;
+}
+
+/* Game Heading */
+h1 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Game Board */
+.CONTAINER {
+    margin: 10px 0 20px;
+}
+
+/* Winner Message - Fixed Overlay */
+.msgBox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    min-height: unset;
+    height: 100vh;
+    width: 100%;
+
+    background: rgba(10, 82, 62, 0.96);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Winner Text */
+#msg {
+    font-size: clamp(28px, 5vw, 50px);
+    padding: 15px;
+}
+
+/* Mobile Spacing */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 8px;
+    }
+
+    .mode {
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .scoreBoard {
+        gap: 35px;
+        margin: 20px auto 30px;
+    }
+
+    .scoreBoard p {
+        font-size: 14px;
+    }
+
+    .scoreBoard span {
+        font-size: 25px;
+    }
+
+}
